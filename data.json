@@ -1,0 +1,96 @@
+{
+  "metadatos": {
+    "version": "1.0.0",
+    "institucion": "UNITEC",
+    "proyecto": "Dakalisten",
+    "campana_activa": "Electrodomésticos 2026"
+  },
+  "comentarios": [
+    {
+      "id": 101,
+      "usuario": "@mariag_valencia",
+      "sucursal": "Valencia - San Diego",
+      "alcance": 145,
+      "texto": "¿Qué precio tiene la nevera Samsung de dos puertas? Me interesa comprarla hoy mismo.",
+      "intencion": "Intención de Compra",
+      "urgencia": "Alta",
+      "fecha": "2026-12-01"
+    },
+    {
+      "id": 102,
+      "usuario": "@carlos_ing",
+      "sucursal": "Naguanagua",
+      "alcance": 82,
+      "texto": "¿La nevera LG Inverter de 18 pies incluye protector de voltaje o cómo funciona la garantía?",
+      "intencion": "Duda Técnica",
+      "urgencia": "Media",
+      "fecha": "2026-12-01"
+    },
+    {
+      "id": 103,
+      "usuario": "@andres_fit24",
+      "sucursal": "Valencia - San Diego",
+      "alcance": 64,
+      "texto": "Excelente atención en el piso de venta, el asesor me explicó todo sobre los aires acondicionados.",
+      "intencion": "Elogio",
+      "urgencia": "Baja",
+      "fecha": "2026-12-02"
+    },
+    {
+      "id": 104,
+      "usuario": "@luisa_hogar",
+      "sucursal": "Caracas - Boleíta",
+      "alcance": 210,
+      "texto": "¿Tienen stock disponible del televisor LG QNED de 55 pulgadas y hacen delivery?",
+      "intencion": "Intención de Compra",
+      "urgencia": "Alta",
+      "fecha": "2026-12-02"
+    },
+    {
+      "id": 105,
+      "usuario": "@pedro_mendez",
+      "sucursal": "Maracay",
+      "alcance": 95,
+      "texto": "Llevo dos días esperando confirmación del despacho de mi lavadora, nadie responde.",
+      "intencion": "Queja",
+      "urgencia": "Crítica",
+      "fecha": "2026-12-03"
+    },
+    {
+      "id": 106,
+      "usuario": "@sofia_design",
+      "sucursal": "Valencia - San Diego",
+      "alcance": 53,
+      "texto": "¿Cuántos BTU recomiendan para una habitación de 4x4 metros con el modelo split Inverter?",
+      "intencion": "Duda Técnica",
+      "urgencia": "Media",
+      "fecha": "2026-12-03"
+    }
+  ],
+  "guiones_reactivos": [
+    {
+      "id": 1,
+      "titulo": "Respondiendo a Valencia: Stock y Delivery de Neveras",
+      "categoria_disparadora": "Intención de Compra",
+      "gancho": "¿Buscando nevera nueva en Valencia sin esperar semanas por envío?",
+      "desarrollo": "Hoy te muestro disponibilidad inmediata en nuestra tienda de San Diego con despacho programado el mismo día y planes de pago flexibles.",
+      "cta": "Comenta 'NEVERA' y te enviamos el catálogo actualizado por mensaje directo."
+    },
+    {
+      "id": 2,
+      "titulo": "Guía Rápida: ¿Cómo elegir los BTU de tu Aire Inverter?",
+      "categoria_disparadora": "Duda Técnica",
+      "gancho": "¡No compres un aire acondicionado sin saber este dato de metros cuadrados!",
+      "desarrollo": "Para una habitación estándar de 4x4 metros, un equipo de 12.000 BTU Inverter enfría en minutos y reduce hasta un 40% tu consumo eléctrico.",
+      "cta": "Guarda este video antes de venir a tienda y pregúntanos tus medidas en comentarios."
+    },
+    {
+      "id": 3,
+      "titulo": "Protocolo Express de Garantía y Soporte Postventa",
+      "categoria_disparadora": "Queja",
+      "gancho": "¿Sabías cómo activar tu garantía directa en menos de 3 minutos?",
+      "desarrollo": "Queremos que tu experiencia sea 10/10. Si tienes un despacho pendiente o necesitas soporte técnico, nuestro canal prioritario te atiende con tu número de factura.",
+      "cta": "Escríbenos al enlace del perfil con tu número de orden para darte estatus inmediato."
+    }
+  ]
+}

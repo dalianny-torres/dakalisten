@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakalisten | Marketing Intelligence & Social Listening</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR CORPORATIVO -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">⚡</div>
+            <span class="brand-name">Dakalisten</span>
+            <span class="brand-tag">Marketing Intelligence</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#panel-ingestion">Analizador</a>
+            <a href="#explorador">Explorador</a>
+            <a href="#guiones">Guiones Reactivos</a>
+            <a href="#reportes">Reportes</a>
+        </nav>
+        <div class="campaign-pill">
+            <span class="pulse-dot"></span>
+            Campaña: <strong id="nombreCampana">Cargando...</strong>
+        </div>
+    </header>
+
+    <!-- HERO COMPACTO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">MERCADEO E IMAGEN DE MARCA</span>
+            <h1>Convierte los comentarios de tus campañas en <span class="text-accent">ventas y contenido viral</span></h1>
+            <p>Centraliza, clasifica automáticamente la intención de compra de la audiencia y genera guiones cortos listos para la vocería de marca.</p>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- ALERTA CONDICIONAL DE REPUTACIÓN (REGLA DE NEGOCIO > 20% QUEJAS) -->
+        <div id="alertaReputacion" class="reputation-alert" style="display: none;">
+            <div class="alert-badge">🚨 ALERTA DE REPUTACIÓN</div>
+            <div class="alert-text">
+                <strong>Umbral crítico de quejas superado (> 20%):</strong>
+                <span id="mensajeAlertaReputacion">Se recomienda activar respuesta prioritaria de atención al cliente.</span>
+            </div>
+        </div>
+
+        <!-- MÓDULO 1 Y MÓDULO 2: INGESTIÓN + MÉTRICAS KPI -->
+        <section id="panel-ingestion" class="top-grid">
+            
+            <!-- MÓDULO 1: PANEL DE INGESTIÓN -->
+            <div class="card ingestion-card">
+                <div class="card-header">
+                    <h3>📥 Módulo 1: Panel de Ingestión</h3>
+                    <p>Ingresa nuevos comentarios para clasificar y persistir en tiempo real</p>
+                </div>
+
+                <div id="errorValidacion" class="error-banner" style="display: none;"></div>
+                <div id="exitoValidacion" class="success-banner" style="display: none;"></div>
+
+                <form id="formComentarios" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="usuarioInput">Usuario / Cuenta</label>
+                            <input type="text" id="usuarioInput" placeholder="Ej. @cliente_ve">
+                        </div>
+                        <div class="form-group">
+                            <label for="sucursalSelect">Sucursal</label>
+                            <select id="sucursalSelect">
+                                <option value="Valencia - San Diego">Valencia - San Diego</option>
+                                <option value="Naguanagua">Naguanagua</option>
+                                <option value="Caracas - Boleíta">Caracas - Boleíta</option>
+                                <option value="Maracay">Maracay</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alcanceInput">Likes / Interacciones del comentario (0 a 100.000)</label>
+                        <input type="number" id="alcanceInput" placeholder="Ej. 45" min="0" max="100000" value="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentariosInput">Comentarios de redes sociales (1 por línea)</label>
+                        <textarea id="comentariosInput" rows="3" placeholder="Ej: ¿Qué precio tiene la lavadora automática?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">✨ Procesar y Guardar Comentarios</button>
+                </form>
+            </div>
+
+            <!-- MÓDULO 2: MÉTRICAS Y SENTIMIENTO -->
+            <div class="kpi-wrapper">
+                <div class="section-label">
+                    <h3>📊 Módulo 2: Sentimiento en Tiempo Real</h3>
+                    <span class="live-indicator">● JSON + LocalStorage Activo</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-dark">
+                        <span class="kpi-title">Total Comentarios</span>
+                        <strong class="kpi-number" id="kpiTotal">0</strong>
+                        <span class="kpi-foot" id="kpiAlcanceTotal">Alcance acumulado: 0 likes</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-title">Intención de Compra</span>
+                            <span class="kpi-icon green">🛒</span>
+                        </div>
+                        <strong class="kpi-number text-green" id="kpiCompraPct">0%</strong>
+                        <span class="kpi-foot" id="kpiCompraCount">0 comentarios</span>
+                        <div class="progress-bar"><div id="barCompra" class="progress-fill green-bg" style="width: 0%"></div></div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-title">Dudas Técnicas</span>
+                            <span class="kpi-icon blue">❓</span>
+                        </div>
+                        <strong class="kpi-number text-blue" id="kpiDudaPct">0%</strong>
+                        <span class="kpi-foot" id="kpiDudaCount">0 comentarios</span>
+                        <div class="progress-bar"><div id="barDuda" class="progress-fill blue-bg" style="width: 0%"></div></div>
+                    </div>
+
+                    <div class="kpi-card" id="cardQuejas">
+                        <div class="kpi-top">
+                            <span class="kpi-title">Quejas / Urgencias</span>
+                            <span class="kpi-icon red">⚠️</span>
+                        </div>
+                        <strong class="kpi-number text-red" id="kpiQuejaPct">0%</strong>
+                        <span class="kpi-foot" id="kpiQuejaCount">0 comentarios</span>
+                        <div class="progress-bar"><div id="barQueja" class="progress-fill red-bg" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 3: EXPLORADOR DE COMENTARIOS CLASIFICADOS -->
+        <section id="explorador" class="card table-section">
+            <div class="table-header">
+                <div>
+                    <h3>🗂️ Módulo 3: Explorador de Comentarios Clasificados</h3>
+                    <p>Filtra por intención detectada o busca por palabra clave en tiempo real</p>
+                </div>
+                <div class="table-controls">
+                    <input type="text" id="buscadorTabla" class="search-box" placeholder="🔍 Buscar palabra o sucursal...">
+                    <div class="filter-group" id="filtrosContainer">
+                        <button class="filter-btn active" data-filtro="Todos">Todos</button>
+                        <button class="filter-btn" data-filtro="Intención de Compra">Compra</button>
+                        <button class="filter-btn" data-filtro="Duda Técnica">Duda Técnica</button>
+                        <button class="filter-btn" data-filtro="Elogio">Elogio</button>
+                        <button class="filter-btn" data-filtro="Queja">Queja</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Sucursal</th>
+                            <th>Comentario (Sanitizado)</th>
+                            <th>Intención</th>
+                            <th>Likes</th>
+                            <th>Urgencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaComentarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MÓDULO 4: GENERADOR DE CONTENIDO REACTIVO -->
+        <section id="guiones" class="scripts-section">
+            <div class="section-label">
+                <div>
+                    <h3>🎬 Módulo 4: Generador de Contenido Reactivo (Reels / TikTok)</h3>
+                    <p>Guiones estructurados automáticamente según las dudas y compras más frecuentes</p>
+                </div>
+            </div>
+            <div class="scripts-grid" id="contenedorGuiones"></div>
+        </section>
+
+        <!-- MÓDULO 5: REPORTES CONSOLIDADOS Y EXPORTACIÓN -->
+        <section id="reportes" class="card report-section">
+            <div class="report-header">
+                <div>
+                    <h3>📑 Módulo de Reportes Ejecutivos y Persistencia</h3>
+                    <p>Genera un resumen consolidado de la campaña o restaura la base inicial de <code>data.json</code></p>
+                </div>
+                <div class="report-actions">
+                    <button id="btnExportarCSV" class="btn-secondary">⬇️ Exportar Reporte (.CSV)</button>
+                    <button id="btnResetStorage" class="btn-danger-outline">🔄 Restaurar data.json</button>
+                </div>
+            </div>
+            <div id="resumenEjecutivoBox" class="executive-summary"></div>
+        </section>
+
+    </main>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
