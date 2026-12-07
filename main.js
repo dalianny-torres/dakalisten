@@ -29,8 +29,9 @@ let textoBusqueda = "";
 
 // Sanitización contra inyección HTML/XSS (<script>)
 function sanitizarHTML(cadena) {
-    const mapa = { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" };
-    return cadena.replace(/[&<>"']/g, m => mapa[m]);
+    const div = document.createElement("div");
+    div.textContent = cadena;
+    return div.innerHTML;
 }
 
 // Inicialización: carga data.json y sincroniza con LocalStorage
